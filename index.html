@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#F4F3EF;color:#15151C;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque','Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;line-height:1.05}
+::selection{background:#5A4FE3;color:#fff}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+a{text-decoration:none;color:inherit}
+input{font-family:inherit}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#d9d6cd;border-radius:8px}
+@keyframes kfin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+
+<div style="min-height:100vh">
+
+<!-- ============ PUBLIC NAV ============ -->
+<sc-if value="{{ showPublicNav }}" hint-placeholder-val="{{ true }}">
+<nav style="position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 40px;background:rgba(244,243,239,0.82);backdrop-filter:blur(14px);border-bottom:1px solid #E7E5DE">
+  <div style="display:flex;align-items:center;gap:10px">
+    <div style="width:30px;height:30px;border-radius:9px;background:#5A4FE3;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Bricolage Grotesque';font-weight:800;font-size:18px">K</div>
+    <span style="font-family:'Bricolage Grotesque';font-weight:700;font-size:21px">Klass</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:34px;font-size:15px;font-weight:500;color:#4A4A55">
+    <a href="#formations" style="display:flex">Formations</a>
+    <a href="#methode" style="display:flex">Comment ça marche</a>
+    <a href="#tarifs" style="display:flex">Tarifs</a>
+    <a href="#faq" style="display:flex">FAQ</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:14px">
+    <button onClick="{{ goLogin }}" style="font-size:15px;font-weight:600;color:#15151C;padding:10px 6px">Se connecter</button>
+    <button onClick="{{ goLogin }}" style="font-size:15px;font-weight:600;color:#fff;background:#5A4FE3;padding:11px 20px;border-radius:11px;box-shadow:0 6px 18px rgba(90,79,227,0.28)">Commencer gratuitement</button>
+  </div>
+</nav>
+</sc-if>
+
+<!-- ============ LANDING ============ -->
+<sc-if value="{{ isLanding }}" hint-placeholder-val="{{ true }}">
+<div>
+
+  <!-- HERO -->
+  <section style="max-width:1240px;margin:0 auto;padding:84px 40px 60px;display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center">
+    <div>
+      <div style="display:inline-flex;align-items:center;gap:8px;background:#EEEBFD;color:#5A4FE3;font-size:13px;font-weight:600;padding:7px 14px;border-radius:100px;margin-bottom:24px">★ Spécial BTS · NDRC · MCO · Communication</div>
+      <h1 style="font-size:60px;font-weight:800;margin-bottom:22px">Tes cours de BTS, enfin clairs.</h1>
+      <p style="font-size:20px;line-height:1.55;color:#5B5B66;max-width:520px;margin-bottom:32px">Révise quand tu veux, où tu veux. Tous tes blocs de compétences, des cours digestes et ta progression suivie pas à pas — pour 4,99&nbsp;€/mois.</p>
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+        <button onClick="{{ goLogin }}" style="font-size:16px;font-weight:600;color:#fff;background:#5A4FE3;padding:15px 26px;border-radius:13px;box-shadow:0 10px 26px rgba(90,79,227,0.3)">Commencer gratuitement →</button>
+        <button onClick="{{ goLogin }}" style="font-size:16px;font-weight:600;color:#15151C;background:#fff;padding:15px 24px;border-radius:13px;border:1px solid #E2E0D8">Voir une démo</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:18px;font-size:14px;color:#7A7A85;font-weight:500">
+        <span style="display:flex;align-items:center;gap:7px">✓ 7 jours offerts</span>
+        <span style="display:flex;align-items:center;gap:7px">✓ Sans carte bancaire</span>
+        <span style="display:flex;align-items:center;gap:7px">✓ Sans engagement</span>
+      </div>
+    </div>
+    <!-- phone mockup -->
+    <div style="display:flex;justify-content:center;position:relative">
+      <div style="position:absolute;width:300px;height:300px;background:radial-gradient(circle,#E1DCFB,transparent 70%);top:40px;filter:blur(10px)"></div>
+      <div style="position:relative;width:286px;border-radius:42px;background:#15151C;padding:11px;box-shadow:0 30px 70px rgba(20,20,30,0.28)">
+        <div style="border-radius:32px;overflow:hidden;background:#F4F3EF">
+          <div style="background:#5A4FE3;color:#fff;padding:24px 22px 30px">
+            <div style="font-size:12px;opacity:.8;margin-bottom:4px">Bonjour 👋</div>
+            <div style="font-family:'Bricolage Grotesque';font-weight:700;font-size:22px;margin-bottom:18px">Léa</div>
+            <div style="display:flex;align-items:center;gap:14px">
+              <div style="width:54px;height:54px;border-radius:50%;background:conic-gradient(#fff 0 62%,rgba(255,255,255,0.25) 62% 100%);display:flex;align-items:center;justify-content:center">
+                <div style="width:40px;height:40px;border-radius:50%;background:#5A4FE3;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">62%</div>
+              </div>
+              <div>
+                <div style="font-size:13px;font-weight:600">BTS NDRC</div>
+                <div style="font-size:11px;opacity:.8">28 cours sur 45 terminés</div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:16px 16px 22px">
+            <div style="font-size:11px;font-weight:600;color:#8A8A95;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px">Reprendre</div>
+            <div style="background:#fff;border-radius:14px;padding:13px;border:1px solid #ECEAE2;margin-bottom:14px">
+              <div style="font-size:11px;color:#6C5CE7;font-weight:600;margin-bottom:4px">Bloc 1 · Vente conseil</div>
+              <div style="font-size:13px;font-weight:600;line-height:1.3;margin-bottom:8px">Négociation commerciale : techniques & postures</div>
+              <div style="height:6px;border-radius:6px;background:#EEEBFD"><div style="height:6px;border-radius:6px;width:45%;background:#6C5CE7"></div></div>
+            </div>
+            <div style="display:flex;gap:9px">
+              <div style="flex:1;background:#EEF7FB;border-radius:13px;padding:11px 12px"><div style="font-size:11px;color:#1E90D6;font-weight:600">MCO</div><div style="font-size:11px;color:#7A7A85;margin-top:2px">38 cours</div></div>
+              <div style="flex:1;background:#FCEAF3;border-radius:13px;padding:11px 12px"><div style="font-size:11px;color:#E84F94;font-weight:600">Com'</div><div style="font-size:11px;color:#7A7A85;margin-top:2px">34 cours</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <section style="max-width:1240px;margin:0 auto;padding:8px 40px 56px">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;background:#fff;border:1px solid #ECEAE2;border-radius:20px;padding:30px 36px">
+      <div><div style="font-family:'Bricolage Grotesque';font-size:34px;font-weight:800;color:#5A4FE3">3</div><div style="font-size:14px;color:#6A6A77;margin-top:2px">BTS couverts</div></div>
+      <div><div style="font-family:'Bricolage Grotesque';font-size:34px;font-weight:800;color:#5A4FE3">120+</div><div style="font-size:14px;color:#6A6A77;margin-top:2px">cours structurés</div></div>
+      <div><div style="font-family:'Bricolage Grotesque';font-size:34px;font-weight:800;color:#5A4FE3">4,99€</div><div style="font-size:14px;color:#6A6A77;margin-top:2px">par mois, tout inclus</div></div>
+      <div><div style="font-family:'Bricolage Grotesque';font-size:34px;font-weight:800;color:#5A4FE3">2 min</div><div style="font-size:14px;color:#6A6A77;margin-top:2px">pour s'inscrire</div></div>
+    </div>
+  </section>
+
+  <!-- FORMATIONS -->
+  <section id="formations" style="max-width:1240px;margin:0 auto;padding:48px 40px">
+    <div style="text-align:center;margin-bottom:44px">
+      <div style="font-size:14px;font-weight:600;color:#5A4FE3;margin-bottom:10px">NOS FORMATIONS</div>
+      <h2 style="font-size:40px;font-weight:800;margin-bottom:12px">Choisis ton BTS, accède à tout</h2>
+      <p style="font-size:18px;color:#6A6A77">Un seul abonnement, les trois formations complètes. Change quand tu veux.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+      <!-- NDRC -->
+      <div style="background:#fff;border:1px solid #ECEAE2;border-radius:22px;overflow:hidden;display:flex;flex-direction:column">
+        <div style="height:150px;background:repeating-linear-gradient(135deg,#EEEBFD,#EEEBFD 14px,#E6E0FB 14px,#E6E0FB 28px);display:flex;align-items:flex-end;justify-content:space-between;padding:16px">
+          <span style="background:#6C5CE7;color:#fff;font-size:12px;font-weight:600;padding:6px 12px;border-radius:100px">BTS NDRC</span>
+          <span style="font-family:monospace;font-size:11px;color:#8a82c4">photo — relation client</span>
+        </div>
+        <div style="padding:24px;flex:1;display:flex;flex-direction:column">
+          <h3 style="font-size:21px;font-weight:700;margin-bottom:8px">Négociation & Digitalisation de la Relation Client</h3>
+          <p style="font-size:14px;color:#6A6A77;line-height:1.5;margin-bottom:18px;flex:1">Prospection, négociation, vente conseil, CRM et relation client à distance.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#7A7A85;font-weight:500"><span>4 blocs · 21 cours</span><span style="color:#6C5CE7;font-weight:600">Découvrir →</span></div>
+        </div>
+      </div>
+      <!-- MCO -->
+      <div style="background:#fff;border:1px solid #ECEAE2;border-radius:22px;overflow:hidden;display:flex;flex-direction:column">
+        <div style="height:150px;background:repeating-linear-gradient(135deg,#E5F2FB,#E5F2FB 14px,#D6EBF8 14px,#D6EBF8 28px);display:flex;align-items:flex-end;justify-content:space-between;padding:16px">
+          <span style="background:#1E90D6;color:#fff;font-size:12px;font-weight:600;padding:6px 12px;border-radius:100px">BTS MCO</span>
+          <span style="font-family:monospace;font-size:11px;color:#5d97c0">photo — point de vente</span>
+        </div>
+        <div style="padding:24px;flex:1;display:flex;flex-direction:column">
+          <h3 style="font-size:21px;font-weight:700;margin-bottom:8px">Management Commercial Opérationnel</h3>
+          <p style="font-size:14px;color:#6A6A77;line-height:1.5;margin-bottom:18px;flex:1">Animation de l'offre, vente conseil, management d'équipe et gestion opérationnelle.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#7A7A85;font-weight:500"><span>5 blocs · 23 cours</span><span style="color:#1E90D6;font-weight:600">Découvrir →</span></div>
+        </div>
+      </div>
+      <!-- COMM -->
+      <div style="background:#fff;border:1px solid #ECEAE2;border-radius:22px;overflow:hidden;display:flex;flex-direction:column">
+        <div style="height:150px;background:repeating-linear-gradient(135deg,#FCEAF3,#FCEAF3 14px,#F8DCEA 14px,#F8DCEA 28px);display:flex;align-items:flex-end;justify-content:space-between;padding:16px">
+          <span style="background:#E84F94;color:#fff;font-size:12px;font-weight:600;padding:6px 12px;border-radius:100px">BTS Communication</span>
+          <span style="font-family:monospace;font-size:11px;color:#c47297">photo — studio créa</span>
+        </div>
+        <div style="padding:24px;flex:1;display:flex;flex-direction:column">
+          <h3 style="font-size:21px;font-weight:700;margin-bottom:8px">Communication</h3>
+          <p style="font-size:14px;color:#6A6A77;line-height:1.5;margin-bottom:18px;flex:1">Gestion de projet, communication commerciale, événementiel et culture générale.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#7A7A85;font-weight:500"><span>4 blocs · 20 cours</span><span style="color:#E84F94;font-weight:600">Découvrir →</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METHODE -->
+  <section id="methode" style="max-width:1240px;margin:0 auto;padding:56px 40px">
+    <div style="text-align:center;margin-bottom:44px">
+      <div style="font-size:14px;font-weight:600;color:#5A4FE3;margin-bottom:10px">COMMENT ÇA MARCHE</div>
+      <h2 style="font-size:40px;font-weight:800">Un cours à 2 clics, ta progression toujours visible</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+      <div style="background:#fff;border:1px solid #ECEAE2;border-radius:20px;padding:28px">
+        <div style="font-family:'Bricolage Grotesque';font-size:18px;font-weight:800;color:#5A4FE3;width:42px;height:42px;border-radius:12px;background:#EEEBFD;display:flex;align-items:center;justify-content:center;margin-bottom:18px">01</div>
+        <h3 style="font-size:19px;font-weight:700;margin-bottom:8px">Choisis ton bloc</h3>
+        <p style="font-size:15px;color:#6A6A77;line-height:1.55">Tes cours sont rangés par formation et par bloc de compétences, comme au référentiel.</p>
+      </div>
+      <div style="background:#fff;border:1px solid #ECEAE2;border-radius:20px;padding:28px">
+        <div style="font-family:'Bricolage Grotesque';font-size:18px;font-weight:800;color:#5A4FE3;width:42px;height:42px;border-radius:12px;background:#EEEBFD;display:flex;align-items:center;justify-content:center;margin-bottom:18px">02</div>
+        <h3 style="font-size:19px;font-weight:700;margin-bottom:8px">Apprends à ton rythme</h3>
+        <p style="font-size:15px;color:#6A6A77;line-height:1.55">Cours courts, encadrés « à retenir », exemples concrets et QCM pour valider direct.</p>
+      </div>
+      <div style="background:#fff;border:1px solid #ECEAE2;border-radius:20px;padding:28px">
+        <div style="font-family:'Bricolage Grotesque';font-size:18px;font-weight:800;color:#5A4FE3;width:42px;height:42px;border-radius:12px;background:#EEEBFD;display:flex;align-items:center;justify-content:center;margin-bottom:18px">03</div>
+        <h3 style="font-size:19px;font-weight:700;margin-bottom:8px">Reprends où tu t'es arrêté</h3>
+        <p style="font-size:15px;color:#6A6A77;line-height:1.55">On garde ta place automatiquement. Ta progression s'affiche en pourcentage, partout.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARIFS -->
+  <section id="tarifs" style="max-width:1240px;margin:0 auto;padding:56px 40px">
+    <div style="background:#15151C;border-radius:28px;padding:56px;display:grid;grid-template-columns:1fr 0.85fr;gap:48px;align-items:center;color:#fff">
+      <div>
+        <div style="font-size:14px;font-weight:600;color:#A99DFF;margin-bottom:12px">UNE SEULE OFFRE, TOUT INCLUS</div>
+        <h2 style="font-size:42px;font-weight:800;color:#fff;margin-bottom:18px">Tout Klass pour le prix d'un café</h2>
+        <p style="font-size:17px;color:#B5B5C0;line-height:1.6;margin-bottom:26px">Accède aux 3 BTS, à tous les blocs et à toutes les mises à jour. Sans engagement, résiliable en un clic.</p>
+        <div style="display:flex;flex-direction:column;gap:12px;font-size:15px">
+          <span style="display:flex;align-items:center;gap:10px"><span style="color:#7DE3A8">✓</span> Accès illimité aux 3 formations (NDRC, MCO, Com')</span>
+          <span style="display:flex;align-items:center;gap:10px"><span style="color:#7DE3A8">✓</span> Suivi de progression & reprise automatique</span>
+          <span style="display:flex;align-items:center;gap:10px"><span style="color:#7DE3A8">✓</span> QCM de validation à chaque cours</span>
+          <span style="display:flex;align-items:center;gap:10px"><span style="color:#7DE3A8">✓</span> Mobile & desktop, où tu veux</span>
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:22px;padding:34px;color:#15151C;text-align:center">
+        <div style="display:inline-block;background:#EEEBFD;color:#5A4FE3;font-size:13px;font-weight:600;padding:6px 14px;border-radius:100px;margin-bottom:18px">7 jours offerts</div>
+        <div style="display:flex;align-items:baseline;justify-content:center;gap:4px;margin-bottom:4px">
+          <span style="font-family:'Bricolage Grotesque';font-size:56px;font-weight:800">4,99€</span>
+          <span style="font-size:18px;color:#8A8A95;font-weight:600">/mois</span>
+        </div>
+        <p style="font-size:14px;color:#8A8A95;margin-bottom:24px">Sans carte bancaire pour l'essai</p>
+        <button onClick="{{ goLogin }}" style="width:100%;font-size:16px;font-weight:700;color:#fff;background:#5A4FE3;padding:16px;border-radius:14px;box-shadow:0 10px 24px rgba(90,79,227,0.3);margin-bottom:12px">Commencer gratuitement</button>
+        <p style="font-size:13px;color:#A0A0AB">Résiliable à tout moment · aucune mauvaise surprise</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL / FAQ teaser -->
+  <section id="faq" style="max-width:1240px;margin:0 auto;padding:40px 40px 72px">
+    <div style="background:#fff;border:1px solid #ECEAE2;border-radius:24px;padding:48px;text-align:center;max-width:820px;margin:0 auto">
+      <div style="font-size:26px;font-weight:600;line-height:1.45;font-family:'Bricolage Grotesque';margin-bottom:24px;color:#1F1F2A">« J'ai validé mon bloc 1 de NDRC en révisant 20 min par jour dans le métro. Les QCM m'ont vraiment aidée à voir où ça coinçait. »</div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px">
+        <div style="width:44px;height:44px;border-radius:50%;background:#EEEBFD;color:#5A4FE3;display:flex;align-items:center;justify-content:center;font-weight:700">L</div>
+        <div style="text-align:left"><div style="font-weight:600;font-size:15px">Léa M.</div><div style="font-size:13px;color:#8A8A95">BTS NDRC · 2ème année</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background:#15151C;color:#B5B5C0;padding:48px 40px">
+    <div style="max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:28px;height:28px;border-radius:8px;background:#5A4FE3;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Bricolage Grotesque';font-weight:800">K</div>
+        <span style="font-family:'Bricolage Grotesque';font-weight:700;font-size:18px;color:#fff">Klass</span>
+      </div>
+      <div style="display:flex;gap:28px;font-size:14px"><span>Formations</span><span>Tarifs</span><span>FAQ</span><span>Mentions légales</span><span>Contact</span></div>
+      <div style="font-size:13px;color:#75757F">© 2026 Klass · Révise ton BTS, sereinement.</div>
+    </div>
+  </footer>
+
+</div>
+</sc-if>
+
+<!-- ============ LOGIN ============ -->
+<sc-if value="{{ isLogin }}">
+<div style="min-height:100vh;display:grid;grid-template-columns:1fr 1fr">
+  <div style="display:flex;flex-direction:column;justify-content:center;padding:48px 8vw">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:40px">
+      <div style="width:30px;height:30px;border-radius:9px;background:#5A4FE3;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Bricolage Grotesque';font-weight:800;font-size:18px">K</div>
+      <span style="font-family:'Bricolage Grotesque';font-weight:700;font-size:21px">Klass</span>
+    </div>
+    <h1 style="font-size:34px;font-weight:800;margin-bottom:8px">Commence gratuitement</h1>
+    <p style="font-size:16px;color:#6A6A77;margin-bottom:30px">7 jours offerts, sans carte bancaire. Crée ton compte en 2 minutes.</p>
+    <button onClick="{{ login }}" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff;border:1px solid #E2E0D8;border-radius:13px;padding:14px;font-size:15px;font-weight:600;margin-bottom:18px">
+      <span style="width:18px;height:18px;border-radius:50%;background:conic-gradient(#EA4335,#FBBC05,#34A853,#4285F4)"></span> Continuer avec Google
+    </button>
+    <div style="display:flex;align-items:center;gap:14px;color:#A0A0AB;font-size:13px;margin-bottom:18px"><div style="flex:1;height:1px;background:#E7E5DE"></div>ou<div style="flex:1;height:1px;background:#E7E5DE"></div></div>
+    <label style="font-size:13px;font-weight:600;color:#4A4A55;margin-bottom:6px;display:block">Adresse e-mail</label>
+    <input value="lea.martin@email.fr" style="width:100%;padding:14px;border:1px solid #E2E0D8;border-radius:13px;font-size:15px;margin-bottom:16px;background:#fff" />
+    <label style="font-size:13px;font-weight:600;color:#4A4A55;margin-bottom:6px;display:block">Mot de passe</label>
+    <input type="password" value="motdepasse" style="width:100%;padding:14px;border:1px solid #E2E0D8;border-radius:13px;font-size:15px;margin-bottom:22px;background:#fff" />
+    <button onClick="{{ login }}" style="width:100%;font-size:16px;font-weight:700;color:#fff;background:#5A4FE3;padding:15px;border-radius:13px;box-shadow:0 10px 24px rgba(90,79,227,0.28);margin-bottom:18px">Commencer mon essai gratuit →</button>
+    <button onClick="{{ goLanding }}" style="font-size:14px;color:#8A8A95;text-align:center;width:100%">← Retour à l'accueil</button>
+  </div>
+  <div style="background:#5A4FE3;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:48px 6vw;position:relative;overflow:hidden">
+    <div style="position:absolute;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,0.08);top:-80px;right:-80px"></div>
+    <div style="position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,0.06);bottom:-60px;left:-40px"></div>
+    <div style="position:relative">
+      <div style="font-size:13px;font-weight:600;opacity:.85;margin-bottom:16px">REJOINS 12 000+ ÉTUDIANTS BTS</div>
+      <h2 style="font-size:36px;font-weight:800;line-height:1.2;margin-bottom:24px">Tout ton BTS dans ta poche, pour 4,99&nbsp;€/mois</h2>
+      <div style="display:flex;flex-direction:column;gap:16px;font-size:16px">
+        <span style="display:flex;align-items:center;gap:12px"><span style="width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center">✓</span> 3 BTS, 120+ cours, accès illimité</span>
+        <span style="display:flex;align-items:center;gap:12px"><span style="width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center">✓</span> Ta progression suivie, ta place gardée</span>
+        <span style="display:flex;align-items:center;gap:12px"><span style="width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center">✓</span> Résiliable à tout moment</span>
+      </div>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ============ APP SHELL ============ -->
+<sc-if value="{{ isApp }}">
+<div style="display:flex;min-height:100vh">
+  <!-- SIDEBAR -->
+  <aside style="width:248px;flex:none;background:#fff;border-right:1px solid #E7E5DE;padding:24px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh">
+    <div style="display:flex;align-items:center;gap:10px;padding:6px 10px;margin-bottom:26px">
+      <div style="width:30px;height:30px;border-radius:9px;background:#5A4FE3;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Bricolage Grotesque';font-weight:800;font-size:18px">K</div>
+      <span style="font-family:'Bricolage Grotesque';font-weight:700;font-size:20px">Klass</span>
+    </div>
+    <div style="position:relative;margin-bottom:22px">
+      <input placeholder="Rechercher un cours…" style="width:100%;padding:11px 12px 11px 36px;border:1px solid #E7E5DE;border-radius:11px;font-size:14px;background:#F8F7F3" />
+      <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#A0A0AB;font-size:14px">⌕</span>
+    </div>
+    <nav style="display:flex;flex-direction:column;gap:4px">
+      <button onClick="{{ goDash }}" style="display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;font-size:15px;font-weight:600;text-align:left;background:{{ dashBg }};color:{{ dashFg }}">▦ Tableau de bord</button>
+      <div style="font-size:11px;font-weight:600;color:#A0A0AB;text-transform:uppercase;letter-spacing:.05em;padding:14px 12px 6px">Mes formations</div>
+      <sc-for list="{{ all }}" as="form" hint-placeholder-count="3">
+        <button onClick="{{ form.open }}" style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:11px;font-size:14px;font-weight:600;text-align:left;color:#3A3A45">
+          <span style="width:10px;height:10px;border-radius:50%;background:{{ form.accent }}"></span>{{ form.name }}
+        </button>
+      </sc-for>
+    </nav>
+    <div style="margin-top:auto;background:#F2F0FB;border-radius:14px;padding:16px">
+      <div style="font-size:13px;font-weight:700;margin-bottom:4px">Essai gratuit</div>
+      <div style="font-size:12px;color:#6A6A77;margin-bottom:10px">Il te reste 5 jours. Active ton abonnement à 4,99€/mois.</div>
+      <button style="width:100%;font-size:13px;font-weight:600;color:#fff;background:#5A4FE3;padding:9px;border-radius:10px">Activer</button>
+    </div>
+    <button onClick="{{ goLanding }}" style="display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:14px;color:#8A8A95;margin-top:10px">↩ Se déconnecter</button>
+  </aside>
+
+  <!-- MAIN -->
+  <main style="flex:1;min-width:0">
+
+    <!-- DASHBOARD -->
+    <sc-if value="{{ isDash }}">
+    <div style="padding:36px 44px;max-width:1100px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px">
+        <div>
+          <div style="font-size:15px;color:#8A8A95;margin-bottom:2px">Bonjour Léa 👋</div>
+          <h1 style="font-size:30px;font-weight:800">Prête à avancer aujourd'hui&nbsp;?</h1>
+        </div>
+        <div style="width:46px;height:46px;border-radius:50%;background:#EEEBFD;color:#5A4FE3;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px">L</div>
+      </div>
+
+      <!-- resume + progress -->
+      <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:20px;margin-bottom:24px">
+        <div style="background:{{ accent }};border-radius:22px;padding:30px;color:#fff;position:relative;overflow:hidden">
+          <div style="position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.1);top:-50px;right:-30px"></div>
+          <div style="position:relative">
+            <div style="font-size:13px;opacity:.85;font-weight:600;margin-bottom:8px">REPRENDRE · {{ resume.blockTitle }}</div>
+            <h2 style="font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:20px;max-width:90%">{{ resume.title }}</h2>
+            <button onClick="{{ resumeNow }}" style="font-size:15px;font-weight:700;color:{{ accent }};background:#fff;padding:13px 22px;border-radius:12px">Reprendre le cours →</button>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #ECEAE2;border-radius:22px;padding:26px;display:flex;flex-direction:column;align-items:center;justify-content:center">
+          <div style="font-size:13px;color:#8A8A95;font-weight:600;margin-bottom:14px">Progression · {{ fname }}</div>
+          <div style="width:108px;height:108px;border-radius:50%;background:conic-gradient({{ accent }} calc({{ fpct }} * 1%),#EFEDE7 0);display:flex;align-items:center;justify-content:center;margin-bottom:12px">
+            <div style="width:84px;height:84px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center">
+              <span style="font-family:'Bricolage Grotesque';font-size:26px;font-weight:800">{{ fpct }}%</span>
+            </div>
+          </div>
+          <div style="font-size:14px;color:#6A6A77">{{ fdone }} / {{ ftotal }} cours terminés</div>
+        </div>
+      </div>
+
+      <!-- formations switch -->
+      <div style="font-size:13px;font-weight:600;color:#8A8A95;text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px">Tes formations</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:30px">
+        <sc-for list="{{ all }}" as="form" hint-placeholder-count="3">
+          <button onClick="{{ form.open }}" style="text-align:left;background:#fff;border:1px solid #ECEAE2;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:12px;font-weight:700;color:#fff;background:{{ form.accent }};padding:4px 11px;border-radius:100px">{{ form.short }}</span>
+              <span style="font-size:13px;font-weight:700;color:{{ form.accent }}">{{ form.pct }}%</span>
+            </div>
+            <div style="font-size:15px;font-weight:600;line-height:1.3;min-height:40px">{{ form.full }}</div>
+            <div style="height:7px;border-radius:7px;background:{{ form.soft }}"><div style="height:7px;border-radius:7px;background:{{ form.accent }};width:calc({{ form.pct }} * 1%)"></div></div>
+            <div style="font-size:13px;color:#8A8A95">{{ form.done }} / {{ form.total }} cours</div>
+          </button>
+        </sc-for>
+      </div>
+
+      <!-- suggestions -->
+      <div style="font-size:13px;font-weight:600;color:#8A8A95;text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px">À faire ensuite · {{ fname }}</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{ suggestions }}" as="sug" hint-placeholder-count="3">
+          <button onClick="{{ sug.open }}" style="display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #ECEAE2;border-radius:14px;padding:16px 18px;text-align:left">
+            <span style="width:38px;height:38px;border-radius:10px;background:{{ soft }};color:{{ accent }};display:flex;align-items:center;justify-content:center;font-weight:700;flex:none">▶</span>
+            <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">{{ sug.title }}</span><span style="display:block;font-size:13px;color:#8A8A95;margin-top:2px">{{ sug.blockTitle }} · {{ sug.duration }}</span></span>
+            <span style="color:#C4C4CC;font-size:18px">→</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- COURSE LIST -->
+    <sc-if value="{{ isCourses }}">
+    <div>
+      <div style="background:{{ soft }};padding:40px 44px 34px;border-bottom:1px solid #ECEAE2">
+        <button onClick="{{ goDash }}" style="font-size:14px;color:#6A6A77;margin-bottom:16px;font-weight:500">← Tableau de bord</button>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+          <span style="font-size:13px;font-weight:700;color:#fff;background:{{ accent }};padding:5px 13px;border-radius:100px">{{ fshort }}</span>
+          <span style="font-size:14px;font-weight:600;color:{{ accent }}">{{ fpct }}% terminé</span>
+        </div>
+        <h1 style="font-size:32px;font-weight:800;margin-bottom:8px;max-width:760px">{{ ffull }}</h1>
+        <p style="font-size:16px;color:#5B5B66">{{ ftagline }} · {{ ftotal }} cours répartis par bloc de compétences</p>
+      </div>
+      <div style="padding:32px 44px;max-width:980px;display:flex;flex-direction:column;gap:20px">
+        <sc-for list="{{ blocks }}" as="block" hint-placeholder-count="4">
+          <div style="background:#fff;border:1px solid #ECEAE2;border-radius:18px;overflow:hidden">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid #F0EEE8">
+              <h3 style="font-size:18px;font-weight:700">{{ block.title }}</h3>
+              <span style="font-size:13px;font-weight:600;color:#8A8A95">{{ block.done }}/{{ block.total }}</span>
+            </div>
+            <sc-for list="{{ block.courses }}" as="course" hint-placeholder-count="5">
+              <button onClick="{{ course.open }}" style="display:flex;align-items:center;gap:14px;width:100%;padding:14px 22px;text-align:left;border-bottom:1px solid #F4F2EC">
+                <span style="width:26px;height:26px;border-radius:50%;border:2px solid {{ course.dotColor }};background:{{ course.dotBg }};color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none">{{ course.dot }}</span>
+                <span style="flex:1;min-width:0;font-size:15px;font-weight:500;color:{{ course.titleColor }}">{{ course.title }}</span>
+                <span style="font-size:13px;color:#A0A0AB">{{ course.duration }}</span>
+                <span style="color:#C4C4CC">→</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- COURSE -->
+    <sc-if value="{{ isCourse }}">
+    <div>
+      <div style="position:sticky;top:0;z-index:10;background:rgba(244,243,239,0.9);backdrop-filter:blur(10px);border-bottom:1px solid #E7E5DE;padding:14px 44px;display:flex;align-items:center;justify-content:space-between">
+        <div style="font-size:13px;color:#8A8A95;font-weight:500">{{ fshort }} <span style="color:#C4C4CC">›</span> {{ curBlock }} <span style="color:#C4C4CC">›</span> <span style="color:#3A3A45;font-weight:600">{{ cur.title }}</span></div>
+        <button onClick="{{ backToCourses }}" style="font-size:14px;color:#6A6A77;font-weight:500">Tous les cours</button>
+      </div>
+
+      <article style="max-width:740px;margin:0 auto;padding:40px 24px 60px">
+        <span style="display:inline-block;font-size:13px;font-weight:700;color:#fff;background:{{ accent }};padding:5px 13px;border-radius:100px;margin-bottom:16px">{{ curBlock }}</span>
+        <h1 style="font-size:36px;font-weight:800;line-height:1.12;margin-bottom:14px">{{ cur.title }}</h1>
+        <div style="display:flex;align-items:center;gap:16px;font-size:14px;color:#8A8A95;margin-bottom:30px;padding-bottom:24px;border-bottom:1px solid #E7E5DE">
+          <span>⏱ {{ cur.duration }} de lecture</span><span>·</span><span>QCM de validation</span>
+        </div>
+
+        <p style="font-size:18px;line-height:1.7;color:#33333D;margin-bottom:22px">{{ intro }}</p>
+
+        <h2 style="font-size:23px;font-weight:700;margin:32px 0 14px">Les points clés à maîtriser</h2>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px">
+          <div style="display:flex;gap:12px;font-size:16px;line-height:1.6;color:#33333D"><span style="color:{{ accent }};font-weight:700">1.</span> Préparer en amont : objectifs, marges de manœuvre et arguments adaptés au profil du client.</div>
+          <div style="display:flex;gap:12px;font-size:16px;line-height:1.6;color:#33333D"><span style="color:{{ accent }};font-weight:700">2.</span> Écouter activement pour détecter les besoins réels avant de présenter une solution.</div>
+          <div style="display:flex;gap:12px;font-size:16px;line-height:1.6;color:#33333D"><span style="color:{{ accent }};font-weight:700">3.</span> Traiter les objections comme des signaux d'intérêt, pas comme des refus.</div>
+        </div>
+
+        <!-- placeholder schema -->
+        <div style="height:200px;border-radius:16px;background:repeating-linear-gradient(135deg,#EFEDE7,#EFEDE7 14px,#E7E4DB 14px,#E7E4DB 28px);display:flex;align-items:center;justify-content:center;margin:28px 0">
+          <span style="font-family:monospace;font-size:13px;color:#9a9690">schéma — étapes de la négociation</span>
+        </div>
+
+        <!-- À retenir -->
+        <div style="background:{{ soft }};border-radius:16px;padding:22px 24px;margin:24px 0">
+          <div style="font-size:13px;font-weight:700;color:{{ accent }};text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px">💡 À retenir</div>
+          <p style="font-size:16px;line-height:1.6;color:#33333D">La préparation représente près de 80&nbsp;% de la réussite d'une négociation. Plus tu connais ton offre et ton interlocuteur, plus tu négocies en confiance.</p>
+        </div>
+
+        <!-- Exemple concret -->
+        <div style="background:#fff;border:1px solid #ECEAE2;border-radius:16px;padding:22px 24px;margin:18px 0">
+          <div style="font-size:13px;font-weight:700;color:#18A058;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px">✓ Exemple concret</div>
+          <p style="font-size:16px;line-height:1.6;color:#33333D">Un client trouve le prix « trop élevé ». Plutôt que de baisser tout de suite, tu reformules : « Qu'est-ce qui est le plus important pour vous dans ce choix&nbsp;? » Tu réorientes la discussion sur la valeur, pas sur le prix.</p>
+        </div>
+
+        <!-- Piège -->
+        <div style="background:#FCF3E8;border-radius:16px;padding:22px 24px;margin:18px 0">
+          <div style="font-size:13px;font-weight:700;color:#C77A14;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px">⚠ Piège à éviter</div>
+          <p style="font-size:16px;line-height:1.6;color:#33333D">Ne jamais annoncer ta meilleure offre dès le départ. Tu n'aurais plus aucune marge pour conclure et le client doute de la cohérence de ton prix.</p>
+        </div>
+
+        <!-- QCM -->
+        <div style="background:#15151C;border-radius:20px;padding:30px;margin:36px 0 24px;color:#fff">
+          <div style="font-size:13px;font-weight:700;color:#A99DFF;text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px">QCM — Valide ta compréhension</div>
+          <h3 style="font-size:21px;font-weight:700;color:#fff;margin-bottom:20px">Quelle est la première étape d'une négociation réussie&nbsp;?</h3>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ qcm }}" as="opt" hint-placeholder-count="3">
+              <button onClick="{{ opt.pick }}" style="display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;padding:15px 18px;border-radius:13px;font-size:15px;font-weight:500;background:{{ opt.bg }};border:1.5px solid {{ opt.bd }};color:{{ opt.fg }}">
+                <span>{{ opt.label }}</span>
+                <span style="font-size:13px;font-weight:700">{{ opt.badge }}</span>
+              </button>
+            </sc-for>
+          </div>
+          <sc-if value="{{ qcmAnswered }}">
+            <p style="font-size:14px;color:#B5B5C0;margin-top:16px;line-height:1.5">{{ qcmFeedback }}</p>
+          </sc-if>
+        </div>
+
+        <!-- complete + nav -->
+        <button onClick="{{ toggleCur }}" style="width:100%;font-size:16px;font-weight:700;padding:16px;border-radius:14px;margin-bottom:24px;background:{{ doneBtnBg }};color:{{ doneBtnFg }};border:1.5px solid {{ doneBtnBd }}">{{ doneBtnLabel }}</button>
+
+        <div style="display:flex;gap:12px">
+          <sc-if value="{{ hasPrev }}">
+            <button onClick="{{ goPrev }}" style="flex:1;text-align:left;background:#fff;border:1px solid #ECEAE2;border-radius:14px;padding:16px 18px">
+              <div style="font-size:12px;color:#A0A0AB;font-weight:600;margin-bottom:3px">← Précédent</div>
+              <div style="font-size:14px;font-weight:600;line-height:1.3">{{ prev.title }}</div>
+            </button>
+          </sc-if>
+          <sc-if value="{{ hasNext }}">
+            <button onClick="{{ goNext }}" style="flex:1;text-align:right;background:#fff;border:1px solid #ECEAE2;border-radius:14px;padding:16px 18px">
+              <div style="font-size:12px;color:#A0A0AB;font-weight:600;margin-bottom:3px">Suivant →</div>
+              <div style="font-size:14px;font-weight:600;line-height:1.3">{{ next.title }}</div>
+            </button>
+          </sc-if>
+        </div>
+      </article>
+    </div>
+    </sc-if>
+
+  </main>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:860}}">
+class Component extends DCLogic {
+  state = { screen:'landing', fkey:'ndrc', course:null, completed:{}, ans:null };
+
+  get data(){
+    if(this._d) return this._d;
+    const raw = {
+      ndrc:{ name:'BTS NDRC', short:'NDRC', full:'Négociation et Digitalisation de la Relation Client', accent:'#6C5CE7', soft:'#EEEBFD', tagline:'Vente, négociation & relation client', blocks:[
+        {title:'Bloc 1 · Relation client & vente conseil', courses:['Connaître son offre commerciale','Prospecter et conquérir de nouveaux clients','Négociation commerciale : techniques & postures','Vente conseil en face-à-face','Fidélisation client','Gérer les réclamations et l\u2019insatisfaction']},
+        {title:'Bloc 2 · Management de l\u2019équipe commerciale', courses:['Animer et coordonner l\u2019équipe de vente','Recrutement et intégration d\u2019un commercial','Pilotage de la performance (KPIs)','Formation et montée en compétences','Conduite de réunion commerciale']},
+        {title:'Bloc 3 · Relation client à distance & digital', courses:['Vente à distance (téléphone, visio, chat)','Outils CRM : usage & paramétrage','Digitalisation du parcours client','Community management & réseaux sociaux','E-commerce et vente en ligne','Analyse de données clients']},
+        {title:'Transversal', courses:['Anglais commercial','Culture éco, juridique & managériale','Méthodologie des épreuves NDRC']}
+      ]},
+      mco:{ name:'BTS MCO', short:'MCO', full:'Management Commercial Opérationnel', accent:'#1E90D6', soft:'#E5F2FB', tagline:'Animation de l\u2019offre & management de point de vente', blocks:[
+        {title:'Bloc 1 · Animer et dynamiser l\u2019offre', courses:['Gestion de l\u2019assortiment et des stocks','Merchandising et mise en valeur','Politique de prix et promotions','Organisation d\u2019animations commerciales','Veille concurrentielle et marché']},
+        {title:'Bloc 2 · Relation client & vente conseil', courses:['Accueil et orientation client','Techniques de vente et upselling','Traitement des objections','Fidélisation et programme de fidélité','Gestion des réclamations']},
+        {title:'Bloc 3 · Management de l\u2019équipe', courses:['Organisation du travail en équipe','Planification, délégation, briefing','Motivation et animation de l\u2019équipe','Gestion des plannings et absences','Évaluation des performances']},
+        {title:'Bloc 4 · Gestion opérationnelle', courses:['Gestion des achats et fournisseurs','Budget et contrôle des coûts','Gestion des documents commerciaux','Indicateurs de performance','Introduction à la comptabilité commerciale']},
+        {title:'Transversal', courses:['Anglais commercial','Culture éco, juridique & managériale','Méthodologie des épreuves MCO']}
+      ]},
+      comm:{ name:'BTS Communication', short:'COM', full:'Communication', accent:'#E84F94', soft:'#FCEAF3', tagline:'Projets, communication commerciale & événementiel', blocks:[
+        {title:'Bloc 1 · Conception et gestion de projet', courses:['Les fondamentaux de la communication','Brief client et note de synthèse','Stratégie de communication','Planification et gestion de projet','Budget de communication']},
+        {title:'Bloc 2 · Communication commerciale & événementielle', courses:['Publicité et supports print/digital','Stratégie de contenu et storytelling','Organisation d\u2019événements','Communication digitale (RS, SEO, emailing)','Influence et relations presse']},
+        {title:'Bloc 3 · Communication institutionnelle', courses:['Relations publiques et lobbying','Communication de crise','Communication interne','Image de marque et identité visuelle','Communication financière']},
+        {title:'Bloc 4 · Culture générale et expression', courses:['Méthodologie de la note de synthèse','Expression écrite et argumentation','Culture générale contemporaine','Analyse d\u2019œuvres et de campagnes']}
+      ]}
+    };
+    Object.keys(raw).forEach(fk=>{
+      raw[fk].key = fk;
+      raw[fk].blocks.forEach((b,bi)=>{
+        b.id = fk+'-b'+bi;
+        b.courses = b.courses.map((t,ci)=>({ cid: fk+'-'+bi+'-'+ci, title:t, duration:(7+((bi*3+ci)%9))+' min' }));
+      });
+    });
+    this._d = raw;
+    return raw;
+  }
+
+  stats(fk){
+    const f=this.data[fk]; let total=0,done=0;
+    f.blocks.forEach(b=>b.courses.forEach(c=>{ total++; if(this.state.completed[c.cid]) done++; }));
+    return { total, done, pct: total?Math.round(done/total*100):0 };
+  }
+
+  go = (s)=> this.setState({ screen:s, ans:null });
+  goLanding = ()=> this.go('landing');
+  goLogin = ()=> this.go('login');
+  login = ()=> this.setState({ screen:'dashboard', fkey:'ndrc', ans:null });
+  goDash = ()=> this.go('dashboard');
+  openF = (fk)=> this.setState({ screen:'courses', fkey:fk, ans:null });
+  openCourse = (c)=> this.setState({ screen:'course', course:c, fkey:(c.cid.split('-')[0]), ans:null });
+  backToCourses = ()=> this.setState({ screen:'courses', ans:null });
+  toggleDone = (cid)=> this.setState(s=>({ completed:{...s.completed,[cid]:!s.completed[cid]} }));
+  answer = (i)=> this.setState({ ans:i });
+
+  renderVals(){
+    const s=this.state, D=this.data;
+    const f=D[s.fkey];
+    const fst=this.stats(s.fkey);
+
+    const blocks = f.blocks.map(b=>({
+      id:b.id, title:b.title,
+      done: b.courses.filter(c=>s.completed[c.cid]).length,
+      total: b.courses.length,
+      courses: b.courses.map(c=>{
+        const done=!!s.completed[c.cid];
+        return { cid:c.cid, title:c.title, duration:c.duration, done,
+          dot: done?'✓':'', dotColor: done?f.accent:'#D8D5CC', dotBg: done?f.accent:'transparent',
+          titleColor: done?'#9A9690':'#33333D',
+          open: ()=> this.openCourse({cid:c.cid, title:c.title, blockTitle:b.title}) };
+      })
+    }));
+
+    const all = Object.keys(D).map(k=>{ const st=this.stats(k); return {
+      key:k, name:D[k].name, short:D[k].short, full:D[k].full, tagline:D[k].tagline,
+      accent:D[k].accent, soft:D[k].soft, pct:st.pct, done:st.done, total:st.total,
+      open: ()=> this.openF(k) }; });
+
+    const rc = f.blocks[0].courses[2];
+    const resume = { cid:rc.cid, title:rc.title, blockTitle:f.blocks[0].title, duration:rc.duration };
+
+    const flat=[]; f.blocks.forEach(b=>b.courses.forEach(c=>flat.push({cid:c.cid,title:c.title,duration:c.duration,blockTitle:b.title})));
+    const suggestions = flat.filter(c=>!s.completed[c.cid]).slice(0,3).map(c=>({...c, open:()=>this.openCourse(c)}));
+
+    let cur=s.course, prev=null, next=null, curDone=false, intro='';
+    if(cur){
+      const idx=flat.findIndex(c=>c.cid===cur.cid);
+      prev = idx>0 ? flat[idx-1] : null;
+      next = (idx>=0 && idx<flat.length-1) ? flat[idx+1] : null;
+      curDone = !!s.completed[cur.cid];
+      intro = 'Ce cours te donne les clés pour maîtriser « '+cur.title+' ». On reste concret : des méthodes claires, des exemples réutilisables en stage comme à l\u2019épreuve, et un point sur les erreurs classiques à éviter le jour J.';
+    }
+
+    const correct=1;
+    const labels=['Annoncer son meilleur prix tout de suite','Préparer et comprendre les besoins du client','Conclure le plus vite possible'];
+    const answered = s.ans!==null;
+    const qcm = labels.map((label,i)=>{
+      let bg='#1F1F2A', bd='rgba(255,255,255,0.14)', fg='#E7E7EE', badge='';
+      if(answered){
+        if(i===correct){ bg='rgba(125,227,168,0.16)'; bd='#7DE3A8'; fg='#9CF0BE'; badge='✓'; }
+        else if(s.ans===i){ bg='rgba(240,120,120,0.16)'; bd='#F08888'; fg='#F5A8A8'; badge='✕'; }
+      }
+      return { label, bg, bd, fg, badge, pick:()=>this.answer(i) };
+    });
+    const qcmFeedback = !answered ? '' : (s.ans===correct
+      ? 'Exact ! La préparation, c\u2019est près de 80 % de la réussite d\u2019une négociation.'
+      : 'Pas tout à fait. La bonne réponse : préparer et comprendre les besoins du client avant tout.');
+
+    return {
+      isLanding:s.screen==='landing', isLogin:s.screen==='login',
+      isApp:['dashboard','courses','course'].includes(s.screen),
+      isDash:s.screen==='dashboard', isCourses:s.screen==='courses', isCourse:s.screen==='course',
+      showPublicNav:s.screen==='landing',
+      goLanding:this.goLanding, goLogin:this.goLogin, login:this.login, goDash:this.goDash,
+      backToCourses:this.backToCourses,
+      dashBg: s.screen==='dashboard' ? '#EEEBFD' : 'transparent',
+      dashFg: s.screen==='dashboard' ? '#5A4FE3' : '#3A3A45',
+      fname:f.name, fshort:f.short, ffull:f.full, ftagline:f.tagline,
+      accent:f.accent, soft:f.soft, fpct:fst.pct, fdone:fst.done, ftotal:fst.total,
+      blocks, all, resume, suggestions, resumeNow:()=>this.openCourse(resume),
+      cur, prev, next, hasPrev:!!prev, hasNext:!!next, curBlock: cur?cur.blockTitle:'', intro,
+      goPrev:()=> prev && this.openCourse(prev), goNext:()=> next && this.openCourse(next),
+      toggleCur:()=> cur && this.toggleDone(cur.cid),
+      doneBtnLabel: curDone?'✓ Cours terminé — bravo !':'Marquer comme terminé',
+      doneBtnBg: curDone?'#ECF7F0':f.accent, doneBtnFg: curDone?'#0F7A42':'#fff',
+      doneBtnBd: curDone?'#7DE3A8':f.accent,
+      qcm, qcmAnswered:answered, qcmFeedback
+    };
+  }
+}
+</script>
+</body>
+</html>
